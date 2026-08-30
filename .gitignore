@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Archives / deployment bundles
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Collected telemetry output (measurement data, not source)
+data/
+*.csv
+*.log
+
+# Secrets / local config
+*.env
+.env
+*.key
+secrets.sh
+
+# Editor
+*.swp
+*~
+.vscode/
+.idea/

@@ -1,0 +1,44 @@
+[Unit]
+Description=PYE Monitor — EG410 system & process telemetry collector
+Documentation=https://github.com/axiskriel/pye
+After=network.target
+Wants=network.target
+StartLimitIntervalSec=120s
+StartLimitBurst=5
+
+[Service]
+# ── Identity ─────────────────────────────────────────────────
+Type=simple
+PIDFile=/run/telemetry/monitor.pid
+
+# ── Configuration (edit here or override with a drop-in) ────
+Environment="INTERVAL=30"
+Environment="LOG_DIR=/var/log/telemetry"
+Environment="MAX_LINES=17280"
+Environment="PROCESS_MATCH=firmware/app/run.py"
+Environment="KEEP_DAYS=60"
+
+# ── Pre-start: ensure directories exist ─────────────────────
+ExecStartPre=/bin/mkdir -p /run/telemetry /var/log/telemetry
+ExecStartPre=/bin/chmod 755 /var/log/telemetry
+
+# ── Main process ─────────────────────────────────────────────
+ExecStart=/usr/local/bin/pyemon
+ExecStop=/bin/kill -TERM $MAINPID
+
+# ── Restart policy ───────────────────────────────────────────
+Restart=on-failure
+RestartSec=10s
+
+# ── Logging ──────────────────────────────────────────────────
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pyemon
+
+# ── Hardening (root kept for /proc & /sys reads) ─────────────
+ProtectSystem=full
+PrivateTmp=false
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
