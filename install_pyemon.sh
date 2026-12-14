@@ -4,7 +4,7 @@
 # telemetry collector (systemd service).
 #
 # Safe to call from another install script:
-#     bash /path/to/monitoring/install_pyemon.sh
+#     bash /path/to/pyemon/install_pyemon.sh
 # Exits non-zero on failure, prompts for nothing.
 #
 # Environment overrides (all optional):
