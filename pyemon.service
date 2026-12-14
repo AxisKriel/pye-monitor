@@ -1,6 +1,6 @@
 [Unit]
 Description=PYE Monitor — EG410 system & process telemetry collector
-Documentation=https://github.com/AxisKriel/pyemon
+Documentation=https://github.com/AxisKriel/pye-monitor
 After=network.target
 Wants=network.target
 StartLimitIntervalSec=120s

@@ -17,8 +17,8 @@ Analysis of the CSVs it produces lives in a companion project:
 On the gateway, as root (or with passwordless `sudo`):
 
 ```bash
-git clone https://github.com/AxisKriel/pyemon.git
-cd pyemon
+git clone https://github.com/AxisKriel/pye-monitor.git
+cd pye-monitor
 PROCESS_MATCH="path/to/your/app.py" bash install_pyemon.sh
 ```
 
